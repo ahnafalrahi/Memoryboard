@@ -21,16 +21,22 @@
         </div>
     </main>
     <div class="toolbar">
-        <button id="imageBtn" title="inser Image"><span>image</span></button>
-        <button id="textBtn" title="write"><span>write</span></button>
-        <button id="undoBtn" title="undo">undo</button>
-        <button id="redoBtn" title="redo">redo</button>
+        <div class="alltool">
+        <button class="btn" id="imageBtn" title="inser Image"><span>image</span></button>
+        <button class="btn" id="textBtn" title="write"><span>write</span></button>
+        <button class="btn" id="undoBtn" title="undo">undo</button>
+        <button class="btn" id="redoBtn" title="redo">redo</button>
         <i></i>
-        <button id="zoomOut" title="zoom out">-</button><span id="zoomValue">100%</span>
-        <button id="zoomIn" title="Zoom in">+</button>
+        <button class="btn" id="zoomOut" title="zoom out">-</button><span id="zoomValue">100%</span>
+        <button class="btn" id="zoomIn" title="Zoom in">+</button>
+        </div>
     </div>
 
-    <div class="hint">double click to edit</div>
+    <!-- <div class="hint">double click to edit</div> -->
+    <input type="file"
+    id="imageInput"
+    accept="image/*hidden"
+    hidden>
 
 </body>
 </html>
