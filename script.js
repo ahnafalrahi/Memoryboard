@@ -1,6 +1,6 @@
 const canvas = document.querySelector("#canvas")
 const imageInput = document.querySelector("#imageInput")
-const savestatus = document.querySelector(".save")
+const savestatus = document.querySelector("#saveStatus")
 
 let zoom = 1;
 let selectedItem = null;
@@ -9,6 +9,20 @@ let undoStack = []
 let redostack = []
 
 let restoring = false
+
+
+function history(){
+    if(restoring) return;
+
+    undoStack.push(canvas.innerHTML);
+
+    if(undoStack.length > 40){
+        undoStack.shift()
+    }
+
+    redostack = []
+    savestatus.textContent = "Unsaved Status"
+}
 
 
 function select(item){
@@ -59,7 +73,7 @@ function draggable(item){
         function end(){
             item.removeEventListener("pointermove",move);
             if(moved){
-                // history();
+                history();
                 
             }
         }
@@ -72,7 +86,7 @@ function draggable(item){
 }
 
 function add(item){
-    // history()
+    history()
     item.classList.add("canvas-item");
     canvas.appendChild(item)
     draggable(item)
@@ -132,7 +146,7 @@ document.querySelector("#textBtn").onclick = ()=>{
 
     element.style.cssText = `
     left: 700px;
-    top: 500px'
+    top: 500px;
     `
     add(element);
 
@@ -183,7 +197,17 @@ canvas.addEventListener("dblclick", e =>{
 })
 
 
+canvas.addEventListener("keydown", e =>{
+    const element = e.target.closest(".text-item.editing");
+    if(!element) return;
 
+    if(e.key === "Escape" || (e.key  === "Enter" && !e.shiftKey)
+    ){  
+        e.preventDefault();
+        finish(element)
+        element.blur()
+        }
+})
 
 
 
@@ -195,14 +219,66 @@ document.addEventListener("keydown", event => {
      !document.activeElement.isContentEditable
     
     ){
-    // history()
+    history()
 
     selectedItem.remove()
     selectedItem = null
     }
 })
 
+function restore(html){
+    restoring = true;
+    canvas.innerHTML = html
 
+    selectedItem = null;
+    canvas.querySelectorAll(".canvas-item").forEach(draggable);
+    restoring = false
+}
+
+document.querySelector("#undoBtn").onclick = () =>{
+    if(!undoStack.length) return;
+    redostack.push(canvas.innerHTML);
+    restore(undoStack.pop())
+    savestatus.textContent = "Undo"
+}
+
+document.querySelector("#redoBtn").onclick = () =>{
+    if(!redostack.length) return;
+    undoStack.push(canvas.innerHTML)
+    restore(redostack.pop())
+    savestatus.textContent = "Redo"
+}
+
+
+function setZoom(value){
+    zoom = Math.max(0.5, Math.min(1.5,value))
+    canvas.style.transform = `scale(${zoom})`;
+    document.querySelector("#zoomValue").textContent = Math.round(zoom * 100) + "%";
+}
+
+document.querySelector("#zoomIn").onclick = () =>{
+    setZoom(zoom + 0.1);
+}
+
+document.querySelector("#zoomOut").onclick = () => {
+    setZoom(zoom - 0.1)
+}
+
+document.querySelector("#saveBtn").onclick = () => {
+    const editing = canvas.querySelector(".text-item.editing")
+    if(editing){
+        finish(editing)
+    }
+    localStorage.setItem(
+        "MemoryBoard", canvas.innerHTML
+    )
+    savestatus.textContent = "Saved in your browser"
+}
+
+const saved =  localStorage.getItem("MemoryBoard");
+if(saved){
+    restore(saved)
+}
 
 
 

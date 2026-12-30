@@ -13,7 +13,7 @@
 
     <div class="nav">
         <div class="logo">MemoryBoard</div>
-        <div class="save"><button class="btn">save</button></div>
+        <div class="save"><span id="saveStatus">save status</span><button id="saveBtn" class="btn">save</button></div>
     </div>
     <main class="workspace">
         <div class="board canvas" id="canvas" aria-label="Mooadboard Canvas">
@@ -36,7 +36,7 @@
     <input type="file"
     id="imageInput"
     accept="image/*hidden"
-    >
+    hidden>
 </body>
 <script src="script.js"></script>
 </html>

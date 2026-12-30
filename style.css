@@ -5,7 +5,7 @@
 html,body{
     /* width: 100%; */
     /* height: 100%; */
-    background-color: bisque;
+    background-color: rgb(251, 252, 231);
     font-family: "DM Sans" , sans-serif;
     overflow: hidden;
 }
@@ -20,7 +20,7 @@ html,body{
     height: 80%;
     width: 100%;
     overflow: auto;
-    background-color: #fbfbfa;
+    background-color: radial-gradient(#c9c9c9 1px, transparent 1px);
     background-image: radial-gradient(#dededc .75px, transparent .75px);
 }
 
@@ -59,13 +59,14 @@ html,body{
     border: none;
     border-radius: 5px;
     background-color: rgb(154, 217, 251);
+    cursor: pointer;
 }
 
-.cavas-item{
+.canvas-item{
     position: absolute;
     cursor: grab;
     user-select: none;
-    /* touch-action: none; */
+    touch-action: none;
 }
 
 .canvas-item:active{
