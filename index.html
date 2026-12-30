@@ -1,0 +1,36 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryBoard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="nav">
+        <div class="logo">MemoryBoard</div>
+        <div class="save"><button class="btn">save</button></div>
+    </div>
+    <main class="workspace">
+        <div class="board canvas" id="canvas" aria-label="Mooadboard Canvas">
+
+        </div>
+    </main>
+    <div class="toolbar">
+        <button id="imageBtn" title="inser Image"><span>image</span></button>
+        <button id="textBtn" title="write"><span>write</span></button>
+        <button id="undoBtn" title="undo">undo</button>
+        <button id="redoBtn" title="redo">redo</button>
+        <i></i>
+        <button id="zoomOut" title="zoom out">-</button><span id="zoomValue">100%</span>
+        <button id="zoomIn" title="Zoom in">+</button>
+    </div>
+
+    <div class="hint">double click to edit</div>
+
+</body>
+</html>
