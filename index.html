@@ -13,7 +13,10 @@
 
     <div class="nav">
         <div class="logo">MemoryBoard</div>
-        <div class="save"><span id="saveStatus">save status</span><button id="saveBtn" class="btn">save</button></div>
+        <div class="save"><span id="saveStatus">save status</span><button id="saveBtn" class="btn">save</button>
+        <button id="downloadBtn" class="btn">download</button>
+        </div>
+
     </div>
     <main class="workspace">
         <div class="board canvas" id="canvas" aria-label="Mooadboard Canvas">
@@ -38,5 +41,6 @@
     accept="image/*hidden"
     hidden>
 </body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="script.js"></script>
 </html>

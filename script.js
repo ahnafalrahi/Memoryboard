@@ -43,8 +43,8 @@ function draggable(item){
 
     item.addEventListener("pointerdown", event =>{
         if(
-            event.button !== 0 || item.classList.contains("editing")
-        )return
+            event.button !== 0 || item.classList.contains("editing"))
+            return
 
         event.preventDefault();
         select (item)
@@ -88,11 +88,68 @@ function draggable(item){
 function add(item){
     history()
     item.classList.add("canvas-item");
+    item.dataset.rotation = "-20";
+    item.style.setProperty("--rotation", "-20deg")
+    const rotateBtn =document.createElement("button");
+    rotateBtn.className = "rotate-handle";
+    rotateBtn.textContent = "↺"
+    item.appendChild(rotateBtn)
+    rotateItem(item, rotateBtn)
+    
     canvas.appendChild(item)
     draggable(item)
     select(item)
     return item
 }
+
+
+function rotateItem(item,handle){
+    handle.addEventListener("pointerdown", event =>{
+        event.preventDefault();
+        event.stopPropagation();
+
+        const rect =item.getBoundingClientRect();
+        const centerX = rect.left + rect.width /2;
+        const centerY = rect.top + rect.height / 2;
+
+        const startAngle = Math.atan2(
+            event.clientY - centerY,
+            event.clientX - centerX
+        );
+
+        const currentRotaion = parseFloat(item.dataset.rotation) || 0;
+
+        handle.setPointerCapture(event.pointerId);
+
+        function move(e){
+            const angle = Math.atan2(
+                e.clientY - centerY,
+                e.clientX - centerX
+            );
+
+            const difference = angle - startAngle;
+            const degrees = difference * (180/ Math.PI);
+            const rotation = currentRotaion + degrees;
+
+            item.style.setProperty("--rotation",`${rotation}deg`);
+            item.dataset.rotation = rotation;
+        }
+
+        function end(){
+            handle.removeEventListener("pointermove",move)
+            handle.removeEventListener("pointerup",end)
+            handle.removeEventListener("pointercancel",end)
+        }
+        handle.addEventListener("pointermove", move)
+        handle.addEventListener("pointerup", end)
+        handle.addEventListener("pointercancel", end)
+
+    })
+    
+   
+}
+
+
 
 document.querySelector("#imageBtn").onclick = () =>{
     imageInput.click()
@@ -213,9 +270,10 @@ canvas.addEventListener("keydown", e =>{
 
 
 document.addEventListener("keydown", event => {
+    
     if((event.key === "Delete" || event.key === "Backspace")
     && selectedItem
-    && selectedItem.classList.contains("editing") &&
+    &&
      !document.activeElement.isContentEditable
     
     ){
@@ -231,7 +289,15 @@ function restore(html){
     canvas.innerHTML = html
 
     selectedItem = null;
-    canvas.querySelectorAll(".canvas-item").forEach(draggable);
+
+    // canvas.querySelectorAll(".canvas-item").forEach(draggable);
+    canvas.querySelectorAll(".canvas-item").forEach(item =>{
+        draggable(item);
+        const handle = item.querySelector(".rotate-handle");
+        if(handle){
+            rotateItem(item, handle)
+        }
+    });
     restoring = false
 }
 
@@ -280,6 +346,53 @@ if(saved){
     restore(saved)
 }
 
+const downlaodBtn = document.querySelector("#downloadBtn")
+const workspace = document.querySelector(".workspace")
+
+
+downlaodBtn.onclick = async () => {
+    workspace.classList.add("hide-rotate")
+    const boardDownload = await html2canvas(workspace,{
+        scale: 2,
+        // backgroundColor: "#0000",
+        onclone: (clonedDoc) =>{
+            const clonedWorkspace = clonedDoc.querySelector(".workspace");
+            clonedWorkspace.style.backgroundImage = "radial-gradient(#c9c9c9 1px, transparent 1px)";
+            clonedWorkspace.style.backgroundSize = "20px 20px";
+        }
+    });
+
+    workspace.classList.remove("hide-rotate")
+    const link = document.createElement("a")
+    link.download = "My-MemoryBoard.png"
+    link.href = boardDownload.toDataURL("image/png")
+    link.click()
+}
 
 
 
+
+
+
+
+// downlaodBtn.onclick = async() =>{
+//     try{
+//         console.log(".Download clckekeke")
+//         console.log("html2canvas", typeof html2canvas)
+
+//         const boardDownload = await html2canvas(workspace,{
+//             scale: 2,
+//             backgroundColor : "#ffff"
+
+//         })
+//         console.log("canvas generated", boardDownload)
+//         const link = document.createElement("a")
+//         link.download = "My-MemoryBoard.png"
+//         link.href = boardDownload.toDataURL("image/png")
+//         link.click()
+//     }catch(error){
+//         console.error("download error", error)
+//     }
+
+
+// }
